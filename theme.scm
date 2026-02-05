@@ -17,8 +17,8 @@
 (define header
   '(header
     (nav
-     (a (@ (href "index.html"))
-        "Home")
+     (a (@ (href "index.html") (class "nav-left"))
+        "Anastasios Manganaris")
      (a (@ (href "complete-projects.html"))
         "Projects")
      (a (@ (href "wiki.html"))

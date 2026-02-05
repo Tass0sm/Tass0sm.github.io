@@ -52,6 +52,10 @@ nav {
     justify-content: right;
 }
 
+nav > .nav-left {
+    margin-right: auto;
+}
+
 nav > a {
     margin: 1em;
 }
