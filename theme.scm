@@ -19,8 +19,8 @@
     (nav
      (a (@ (href "index.html") (class "nav-left"))
         "Anastasios Manganaris")
-     (a (@ (href "complete-projects.html"))
-        "Projects")
+     ;; (a (@ (href "complete-projects.html"))
+     ;;    "Projects")
      (a (@ (href "wiki.html"))
         "Wiki")
      (a (@ (href "https://github.com/Tass0sm"))
