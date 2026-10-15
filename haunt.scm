@@ -12,7 +12,17 @@
              (haunt reader)
              (srfi srfi-1)
              (ice-9 format)
-             (theme))
+             (theme)
+             (publications))
+
+;; `haunt serve --watch' re-reads this file on every change, but Guile caches
+;; modules, so edits to the site's own modules would otherwise be ignored until
+;; the server is restarted. Reload them in dependency order.
+(for-each (lambda (name) (reload-module (resolve-module name)))
+          '((utils)
+            (theme)
+            (publications)
+            (haunt reader dir-tagging-reader)))
 
 (define about-page
   (static-page
@@ -21,11 +31,12 @@
    `((div (@ (class "row center-row"))
           (div (@ (class "col"))
                (img (@ (id "self-img")
-                       (src "images/me.png")
+                       (src "images/me.jpeg")
                        (alt "A picture of me."))))
           (div (@ (class col))
                (h2 "About Me")
-               (p "I am a Ph.D. student studying Computer Science at Purdue University."))))))
+               (p "I am a Ph.D. student studying Computer Science at Purdue University.")))
+     ,(publications-section publications))))
 
 (define (projects)
   "Returns a builder which produces a projects overview page and project

@@ -1,8 +1,28 @@
+/* Palette: sunset over the sea */
+:root {
+    --sand: #f6efe6;      /* page background */
+    --surface: #fffaf4;   /* content column */
+    --sky: #fbe3cc;       /* header, peach horizon */
+    --shadow: #e6d5c3;
+    --ink: #1f2a36;       /* body text, deep navy */
+    --sea: #3f5b70;       /* links, slate water */
+    --sunset: #c85a1a;    /* accents, orange sun */
+}
+
 /* General */
 body {
     margin: 0;
     font-family: "Iosevka", monospace, sans-serif;
-    background-color: #eceff4;
+    color: var(--ink);
+    background-color: var(--sand);
+}
+
+a {
+    color: var(--sea);
+}
+
+a:hover {
+    color: var(--sunset);
 }
 
 .main-column {
@@ -10,8 +30,8 @@ body {
     box-sizing: border-box;
     margin: auto;
     padding: 2.5cm 2cm 1cm;
-    background-color: #ffffff;
-    box-shadow: 2px 2px 3px #d8dee9;
+    background-color: var(--surface);
+    box-shadow: 2px 2px 3px var(--shadow);
 }
 
 .row {
@@ -43,8 +63,8 @@ header {
     left: 0;
     right: 0;
 
-    background-color: #e5e9f0;
-    box-shadow: 0px 4px 3px #d8dee9;
+    background-color: var(--sky);
+    box-shadow: 0px 4px 3px var(--shadow);
 }
 
 nav {
@@ -65,7 +85,7 @@ footer {
     width: 100%;
     margin-top: 1cm;
     padding: 1em;
-    border-top: #5e81ac solid 2px;
+    border-top: var(--sunset) solid 2px;
 }
 
 footer > p {
@@ -76,4 +96,98 @@ footer > p {
 #self-img {
     align-self: end;
     max-width: 100%;
+}
+
+/* Publications */
+.pubs {
+    padding-left: 0;
+    list-style: none;
+}
+
+/* Thumbnail on the left, citation on the right. */
+.pub {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1em;
+    align-items: start;
+    margin-bottom: 1.2em;
+    line-height: 1.4;
+}
+
+.pub-thumb {
+    width: 160px;
+    aspect-ratio: 4 / 3;
+    box-sizing: border-box;
+    object-fit: contain;
+    border: 1px solid var(--shadow);
+    border-radius: 4px;
+    background-color: #ffffff;
+}
+
+.pub-thumb-placeholder {
+    border-style: dashed;
+    background-color: var(--sky);
+}
+
+@media (max-width: 600px) {
+    .pub {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pub-me {
+    font-weight: bold;
+}
+
+.pub-title {
+    font-weight: bold;
+}
+
+.pub-venue {
+    font-style: italic;
+}
+
+.pub-note {
+    padding: 0 0.4em;
+    border-radius: 3px;
+    font-weight: bold;
+    color: var(--sunset);
+    background-color: var(--sky);
+}
+
+.pub-links {
+    margin-left: 0.5em;
+    white-space: nowrap;
+}
+
+.pub-links a {
+    margin-right: 0.4em;
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.pub-links a::before {
+    content: "[";
+}
+
+.pub-links a::after {
+    content: "]";
+}
+
+/* Narrow screens: let the content column use the full width. */
+@media (max-width: 600px) {
+    .main-column {
+        width: 100%;
+        padding: 5em 16px 1em;
+    }
+
+    .col {
+        flex: 1 1 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    nav > a {
+        margin: 1em 0.5em;
+    }
 }

@@ -5,12 +5,14 @@
   #:use-module (haunt post)
   #:use-module (haunt site)
   #:use-module (ice-9 match)
+  #:use-module (srfi srfi-1)
   #:use-module (srfi srfi-19)
   #:use-module (utils)
   #:export (tassos-layout
             tassos-projects-theme
             tassos-wiki-theme
-            static-page))
+            static-page
+            publications-section))
 
 ;; general layout elements
 
@@ -120,3 +122,70 @@
     (serialized-artifact file-name
                          (tassos-layout site title body)
                          sxml->html)))
+
+;; publication list elements
+
+(define %me "A. Manganaris")
+
+(define (join-sxml items separator)
+  "Interleave SEPARATOR between the SXML nodes in ITEMS."
+  (if (null? items)
+      '()
+      (cons (car items)
+            (append-map (lambda (item) (list separator item)) (cdr items)))))
+
+(define (author->sxml author)
+  (if (string=? author %me)
+      `(span (@ (class "pub-me")) ,author)
+      author))
+
+(define (publication-thumb pub)
+  (match (list (assq-ref pub 'video) (assq-ref pub 'image))
+    ((#f #f) '(div (@ (class "pub-thumb pub-thumb-placeholder"))))
+    ((#f src) `(img (@ (class "pub-thumb")
+                       (src ,src)
+                       (alt ,(assq-ref pub 'title)))))
+    ((src _) `(video (@ (class "pub-thumb")
+                        (src ,src)
+                        (autoplay "")
+                        (loop "")
+                        (muted "")
+                        (playsinline "")
+                        (preload "auto")
+                        (aria-label ,(assq-ref pub 'title)))))))
+
+(define (publication->sxml pub)
+  (define (field key) (assq-ref pub key))
+  `(li (@ (class "pub"))
+       ,(publication-thumb pub)
+       (div (@ (class "pub-body"))
+            (span (@ (class "pub-authors"))
+                  ,@(join-sxml (map author->sxml (field 'authors)) ", "))
+            ". "
+            (span (@ (class "pub-title")) ,(field 'title))
+            ", "
+            (span (@ (class "pub-venue")) ,(field 'venue))
+            "."
+            ,@(if (field 'note)
+                  `(" " (span (@ (class "pub-note")) ,(field 'note)))
+                  '())
+            ,@(match (or (field 'links) '())
+                (() '())
+                (links
+                 `((span (@ (class "pub-links"))
+                         ,@(map (match-lambda
+                                  ((label . url) `(a (@ (href ,url)) ,label)))
+                                links))))))))
+
+;; Returns SXML for CATEGORIES, a list of (NAME PUB ...) where each PUB is an
+;; alist as described in publications.scm.
+(define (publications-section categories)
+  `(section (@ (id "publications"))
+            (h2 "Publications")
+            ,@(map (match-lambda
+                     ((name . pubs)
+                      `(div (@ (class "pub-category"))
+                            (h3 ,name)
+                            (ul (@ (class "pubs"))
+                                ,@(map publication->sxml pubs)))))
+                   categories)))
