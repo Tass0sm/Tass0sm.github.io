@@ -35,7 +35,11 @@
                        (alt "A picture of me."))))
           (div (@ (class col))
                (h2 "About Me")
-               (p "I am a Ph.D. student studying Computer Science at Purdue University.")))
+               (p "I am a Ph.D. student researching robot learning and planning in the "
+                  (a (@ (href "https://corallab.net/")) "CoRAL Lab")
+                  " at Purdue University, advised by "
+                  (a (@ (href "https://qureshiahmed.github.io/")) "Ahmed H. Qureshi")
+                  ".")))
      ,(publications-section publications))))
 
 (define (projects)
