@@ -22,7 +22,8 @@ concurrency:
 jobs:
   # Build job
   build:
-    runs-on: ubuntu-latest
+    # guile-reader 0.6.3 does not compile with the GCC >= 14 in newer images.
+    runs-on: ubuntu-24.04
     steps:
       - name: Get guile and gperf
         run: |
