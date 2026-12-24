@@ -29,16 +29,16 @@
       (links   . (("arXiv" . "https://arxiv.org/abs/2510.05061")))))
 
     ("Under Review"
+     ((title   . "Neural Time Routing for Reactive Multi-Agent Task and Motion Planning")
+      (authors . ("A. Manganaris" "S. Singh" "A. Zucek" "A.H. Qureshi"))
+      (venue   . "Under review at Robotics: Science and Systems (RSS), 2027")
+      (video   . "images/publications/neural-time-routing.mp4"))
      ((title   . "Composing Learned Robot Behaviors with Temporal Logic at Runtime")
       (authors . ("M. Zoellner" "A. Manganaris" "A.H. Qureshi" "R. Paleja"))
       (venue   . "Under review at IEEE International Conference on Robotics and Automation (ICRA), 2027")
       (video   . "images/publications/composing-behaviors.mp4")
       (links   . (("arXiv" . "https://arxiv.org/abs/2608.13678")
-                 ("Project" . "https://anonymous-hint2.github.io/"))))
-     ((title   . "Neural Time Routing for Reactive Multi-Agent Task and Motion Planning")
-      (authors . ("A. Manganaris" "S. Singh" "A. Zucek" "A.H. Qureshi"))
-      (venue   . "Under review at Robotics: Science and Systems (RSS), 2027")
-      (video   . "images/publications/neural-time-routing.mp4")))
+                 ("Project" . "https://anonymous-hint2.github.io/")))))
 
     ("Workshop Papers"
      ((title   . "Riemannian Splat Regression Models for Learning Time Fields on Arbitrary Riemannian Manifolds")
