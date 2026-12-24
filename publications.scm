@@ -7,6 +7,11 @@
 ;; an `image'; entries with neither get a placeholder thumbnail.
 (define publications
   '(("Conference & Journal Papers"
+     ((title   . "When Interaction Changes Controllability: Physics-informed Goal-Conditioned Reinforcement Learning for Manipulation")
+      (authors . ("V. Giammarino" "A. Manganaris" "A.H. Qureshi"))
+      (venue   . "International Conference on Learning Representations (ICLR), 2027")
+      (video   . "images/publications/gcrl.mp4")
+      (links   . (("arXiv" . "https://arxiv.org/abs/2605.30503"))))
      ((title   . "Graph-of-Constraints Model Predictive Control for Reactive Multi-agent Task and Motion Planning")
       (authors . ("A. Manganaris" "J. Lu" "A.H. Qureshi" "S. Jagannathan"))
       (venue   . "IEEE International Conference on Robotics and Automation (ICRA), 2026")
@@ -30,11 +35,10 @@
       (video   . "images/publications/composing-behaviors.mp4")
       (links   . (("arXiv" . "https://arxiv.org/abs/2608.13678")
                  ("Project" . "https://anonymous-hint2.github.io/"))))
-     ((title   . "When Interaction Changes Controllability: Physics-informed Goal-Conditioned Reinforcement Learning for Manipulation")
-      (authors . ("V. Giammarino" "A. Manganaris" "A.H. Qureshi"))
-      (venue   . "Under review at International Conference on Learning Representations (ICLR), 2027")
-      (video   . "images/publications/gcrl.mp4")
-      (links   . (("arXiv" . "https://arxiv.org/abs/2605.30503")))))
+     ((title   . "Neural Time Routing for Reactive Multi-Agent Task and Motion Planning")
+      (authors . ("A. Manganaris" "S. Singh" "A. Zucek" "A.H. Qureshi"))
+      (venue   . "Under review at Robotics: Science and Systems (RSS), 2027")
+      (video   . "images/publications/neural-time-routing.mp4")))
 
     ("Workshop Papers"
      ((title   . "Riemannian Splat Regression Models for Learning Time Fields on Arbitrary Riemannian Manifolds")
